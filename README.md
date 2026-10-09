@@ -14,6 +14,7 @@ The low point scoring system adds up all the scores of that competitor and place
 2. Copy and paste 2 leaderboards' text into `1.txt` and `2.txt`, 1 leaderboard per file.
 3. Ensure the leaderboards uses a tab ("\t") to seperate columns, not spaces or any other dilemeter.
 4. Run the program and input the header names of the leaderboards and number of discards when prompted.
+5. Pick whether or not to save merged results as a seperate file called `merged.txt`
 
 ## Development Setup
 

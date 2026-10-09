@@ -15,14 +15,14 @@ def load_data(file):
 
 equals = {
     0: {
-        "Nationality": "Nat",
-        "Sail number": "SailNum",
-        "Name": "HelmName"
+        "Nationality": "0",
+        "Sail number": "0",
+        "Name": "0"
     },
     1: {
-        "Nationality": "Nat",
-        "Sail number": "Sail No",
-        "Name": "Sailors"
+        "Nationality": "0",
+        "Sail number": "0",
+        "Name": "0"
     }
 }
 
@@ -99,7 +99,14 @@ final = dict(sorted(final.items(), key=lambda x: x[1]['Nett']))
 
 nameW = max(len(item['Name']) for item in final.values()) + 4
 raceW = max(len("  ".join(str(race) for race in item['Races'])) for item in final.values()) + 4
-print(f"     Sail Number   {'Name':<{nameW}}{"  ".join([str(f"R{i}") for i in range(sum(totalRaces))]):<{raceW}}Total  Nett")
+print(f"     Sail number   {'Name':<{nameW}}{"  ".join([str(f"R{i}") for i in range(sum(totalRaces))]):<{raceW}}Total  Nett")
 
 for n, i in enumerate(final):
     print(f"{f'{n+1}:':<4} {final[i]['Nationality']} {final[i]['Sail number']:<10}{final[i]['Name']:<{nameW}}{"  ".join(f'{str(race):<2}' for race in final[i]['Races']):<{raceW}}{final[i]['Total']:<7}{final[i]['Nett']}")
+
+if input("\nSave to file? (y/n): ").lower() == "y":
+    file = f"Rank\tNationality\tSail number\tName\t{"\t".join([str(f"R{i}") for i in range(sum(totalRaces))])}\tTotal\tNett\n"
+    for n, i in enumerate(final):
+        file += f"{n+1}\t{final[i]['Nationality']}\t{final[i]['Sail number']}\t{final[i]['Name']}\t{"\t".join(f'{str(race)}' for race in final[i]['Races'])}\t{final[i]['Total']}\t{final[i]['Nett']}\n"
+
+    save_data(file, "merged")
